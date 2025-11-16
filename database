@@ -1,0 +1,53 @@
+CREATE DATABASE IF NOT EXISTS hotel_db;
+USE hotel_db;
+
+-- Admin users (for admin login if you add it later)
+CREATE TABLE admin_users (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    username VARCHAR(50) NOT NULL UNIQUE,
+    password_hash VARCHAR(255) NOT NULL,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+
+-- Example admin (password: admin123)
+INSERT INTO admin_users (username, password_hash) VALUES (
+    'admin',
+    '$2y$10$OeFqefCd0xM3uT2q5g7sneE4YfKqvdG2IYVAJArlVkwQhvkIrdxhy'
+);
+
+CREATE TABLE rooms (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    name VARCHAR(100) NOT NULL,
+    type VARCHAR(50) NOT NULL,
+    price_per_night DECIMAL(10,2) NOT NULL,
+    max_guests INT NOT NULL,
+    description TEXT,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+
+CREATE TABLE users (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    name VARCHAR(100) NOT NULL,
+    email VARCHAR(150) NOT NULL UNIQUE,
+    password_hash VARCHAR(255) NOT NULL,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+
+CREATE TABLE bookings (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    room_id INT NOT NULL,
+    user_id INT NULL,
+    guest_name VARCHAR(100) NOT NULL,
+    guest_email VARCHAR(150) NOT NULL,
+    guests INT NOT NULL,
+    check_in DATE NOT NULL,
+    check_out DATE NOT NULL,
+    total_price DECIMAL(10,2) NOT NULL,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+
+-- Sample rooms
+INSERT INTO rooms (name, type, price_per_night, max_guests, description) VALUES
+('Deluxe Sea View', 'Deluxe', 120.00, 2, 'Spacious room with sea view and balcony.'),
+('Family Suite', 'Suite', 180.00, 4, 'Perfect for families, includes two bedrooms.'),
+('Standard Room', 'Standard', 80.00, 2, 'Cozy standard room with queen bed.');
